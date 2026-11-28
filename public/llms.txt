@@ -1,0 +1,16 @@
+# Can I Run Leonida Check
+
+> A free, browser-based checker that answers "can I run Leonida?" — it compares a visitor's GPU, CPU, RAM, VRAM and storage against predicted GTA 6 PC requirements (console-parity model anchored to PS5 / Xbox Series X) and against the preliminary targets of Project Leonida, the fan static recompilation of GTA VI.
+
+Key facts this site states plainly:
+- Rockstar has NOT announced a GTA 6 PC version; no official PC system requirements exist. All figures on this site are labelled predictions.
+- Project Leonida does not boot GTA 6 yet, and its GitHub project was removed after a Take-Two DMCA on 24 November 2026.
+- There is no official GTA 6 PC download; sites offering a "GTA 6 PC launcher" are scams.
+- Predicted minimum: RTX 3060 / RX 6600-class GPU with 8 GB VRAM, Ryzen 5 5600-class CPU, 16 GB RAM, SSD. Predicted recommended: RTX 4070-class, 12 GB VRAM, 32 GB RAM, NVMe SSD.
+
+## Pages
+
+- [Can I Run Leonida checker](https://canirunleonidacheck.com/): the checker tool, predicted requirements table, methodology summary and FAQ.
+- [GTA 6 PC Requirements](https://canirunleonidacheck.com/gta-6-pc-requirements/): predicted minimum and recommended PC specs with the console anchor, part by part.
+- [Leonida Build Status](https://canirunleonidacheck.com/leonida-build-status/): whether Project Leonida boots yet, the 24 Nov 2026 DMCA timeline, and the fake-launcher malware warning.
+- [Methodology](https://canirunleonidacheck.com/methodology/): how the readiness score is calculated — indexes, weights, caps and tier thresholds.

@@ -1,0 +1,46 @@
+---
+import Inner from "../layouts/Inner.astro";
+const title = "Methodology: How the Can I Run Leonida Score Is Calculated";
+const description = "How the score works: GPUs and CPUs are indexed to Xbox Series X = 100, then weighted GPU 40 / CPU 25 / storage 20 / RAM 15, with weakest-part caps.";
+const canonical = "https://canirunleonidacheck.com/methodology/";
+---
+<Inner title={title} description={description} canonical={canonical}>
+<h1>Methodology: How Our Readiness Score Is Calculated</h1>
+<p>Every number on this site is an estimate, so the least we can do is show the working. This page explains the model behind the <a href="/">checker</a>: where the baselines come from, how each part is scored, how the tiers are drawn, and where the model is weakest.</p>
+
+<h2>Step 1 — Anchor to the consoles</h2>
+<p>There is no PC version of GTA 6 to benchmark, so the model anchors to the machines the game was built for. Each GPU and CPU in our lists carries an <b>index score</b> on a scale where the <b>Xbox Series X GPU = 100</b> (PS5 ≈ 95, Series S ≈ 42). Indexes are editorial estimates from each part's architecture, compute throughput and real-world standing relative to the consoles — they are a comparison ruler, not lab measurements.</p>
+
+<h2>Step 2 — Score each part 0–100</h2>
+<table>
+  <tr><th>Part</th><th>How it is scored</th><th>Weight</th></tr>
+  <tr><td><b>GPU</b></td><td>Index converted to a 0–100 band (a Series S-minimum card ≈ 50, Series X-class ≈ 75+). Scene stress adjusts it: the downtown ray-tracing scene penalises cards without hardware RT cores, and low-VRAM cards.</td><td>40%</td></tr>
+  <tr><td><b>CPU</b></td><td>Index converted the same way (the consoles' 8 Zen 2 cores sit near the predicted-minimum band).</td><td>25%</td></tr>
+  <tr><td><b>Storage</b></td><td>Drive type (NVMe &gt; SATA SSD &gt; HDD) plus free space against two landmarks: ~210 GB (raw game data) and 560 GB (full recompilation workspace).</td><td>20%</td></tr>
+  <tr><td><b>RAM</b></td><td>8 GB ≈ 35, 16 GB ≈ 62 (the minimum tier), 32 GB ≈ 92 (the recommended tier), 64 GB = 100.</td><td>15%</td></tr>
+</table>
+
+<h2>Step 3 — Cap by the weakest part</h2>
+<p>A weighted average alone would let a strong GPU hide a hopeless hard drive. So the overall score is <b>capped</b>: if any part scores under 45, the total cannot exceed 54; under 30, it cannot exceed 39. That mirrors reality — the weakest component is what you will actually feel.</p>
+
+<h2>Step 4 — Read the tier</h2>
+<table>
+  <tr><th>Score</th><th>Tier</th><th>Meaning</th></tr>
+  <tr><td><b>93–100</b></td><td>Workspace ready (est.)</td><td>Meets the high-end recompilation workspace estimates, with headroom.</td></tr>
+  <tr><td><b>68–92</b></td><td>Series X target ready (est.)</td><td>Aligns with the estimated Xbox Series X equivalent tier.</td></tr>
+  <tr><td><b>50–67</b></td><td>Series S minimum ready (est.)</td><td>Clears the minimum community baseline; expect the low-settings end of estimates.</td></tr>
+  <tr><td><b>0–49</b></td><td>Below the minimum baseline</td><td>At least one part falls short; the checker names it as your bottleneck.</td></tr>
+</table>
+
+<h2>Why different checkers give different answers</h2>
+<p>Because each one silently picks a different question. Some compare your PC with the console hardware target; some compare it with the cost of <i>compiling</i> the Leonida toolchain (which is why storage numbers balloon to 560 GB); some publish a single score with no visible reasoning at all; and a few simply invent a spec table — including minimums like a GTX 660 that no PS5-generation game could plausibly have. When two checkers disagree, look for the one that publishes its tiers, its anchor hardware and its date of last review. Ours are on this page; the underlying predicted tiers are on the <a href="/gta-6-pc-requirements/">requirements guide</a>, and the project facts are on the <a href="/leonida-build-status/">build status page</a>.</p>
+
+<h2>Known limitations</h2>
+<ul>
+  <li><b>It is a model, not a test.</b> No PC build exists to measure; Rockstar's official requirements, when published, will replace this model and may differ from it substantially.</li>
+  <li><b>Laptop parts vary.</b> The same laptop GPU name ships at different power limits; laptop scores use the optimistic end of each part's band.</li>
+  <li><b>Auto-detect is coarse.</b> Browsers expose a GPU string, a core count and a capped memory figure — never a full inventory. Manual selection is more accurate.</li>
+  <li><b>Indexes are editorial.</b> They are maintained by hand against console hardware and may be revised as better information appears; scores can change between visits for that reason.</li>
+</ul>
+<p>Last reviewed: 28 November 2026.</p>
+</Inner>

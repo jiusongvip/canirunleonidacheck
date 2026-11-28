@@ -1,0 +1,50 @@
+---
+import Inner from "../layouts/Inner.astro";
+const title = "GTA 6 PC Requirements: Predicted Minimum & Recommended Specs";
+const description = "No official GTA 6 PC specs exist in 2026. Predicted minimum and recommended PC tiers, estimated from PS5 and Xbox Series X hardware, part by part.";
+const canonical = "https://canirunleonidacheck.com/gta-6-pc-requirements/";
+const faqs = [
+  { q: "What are the official GTA 6 PC system requirements?", a: "There are none. Rockstar has not announced a PC version of GTA 6, so no official minimum or recommended PC specifications exist. Every table online, including this one, is a prediction." },
+  { q: "When is GTA 6 coming to PC?", a: "No date has been announced. GTA 6 launched on PS5 and Xbox Series X|S on 19 November 2026. A Q1 2027 PC window has been reported by GamesBeat from anonymous sources, but Rockstar has not confirmed any PC release." },
+  { q: "Can an RTX 3060 run GTA 6 on PC?", a: "On console-parity estimates, the RTX 3060 — especially the 12 GB version — sits at the predicted minimum: a playable 1080p experience at medium settings if the port is well optimised. That is a model, not a measurement." },
+  { q: "How much storage will GTA 6 need on PC?", a: "The console install asks for roughly 212 GB of free space. Predicted PC tables put the requirement between 150 GB and 250 GB on an SSD; plan for 250 GB free to be safe." },
+];
+const schema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
+---
+<Inner title={title} description={description} canonical={canonical}>
+<script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+<h1>GTA 6 PC Requirements: Predicted Minimum &amp; Recommended Specs</h1>
+<p><b>First, the fact every other page should lead with: there are no official GTA 6 PC requirements.</b> Rockstar has not announced a PC version of Grand Theft Auto VI. The only dated window in circulation comes from a <a href="https://gamesbeat.com/grand-theft-auto-vis-pc-release-is-slated-for-q1-2027/" target="_blank" rel="noopener">GamesBeat report</a> (October 2026) pointing to Q1 2027 — unconfirmed by Rockstar. The game launched on 19 November 2026 for PS5 and Xbox Series X|S only, and any site presenting a spec table as "official" is inventing it. What follows is a prediction — built the only honest way available, from the console hardware the game actually runs on — and labelled as one throughout.</p>
+
+<h2>The console anchor</h2>
+<p>GTA 6 was built for two machines. The PS5 pairs an 8-core Zen 2 CPU with an RDNA 2 GPU (10.28 TFLOPS) and 16 GB of shared memory; the Xbox Series X is a Zen 2 / RDNA 2 machine at 12 TFLOPS with 16 GB; the Series S is the cut-down 4 TFLOPS, 10 GB variant. Reporting based on <a href="https://www.digitalfoundry.net/features/gta-6-ps5-vs-ps5-pro-xbox-series-x-and-series-s-which-console-plays-best" target="_blank" rel="noopener">Digital Foundry analysis</a> puts the console target at 1440p and 30 fps on all consoles, with no 60 fps mode. A PC that matches or beats the Series X on every axis is the reasonable centre of any prediction.</p>
+
+<h2>Predicted GTA 6 PC requirements</h2>
+<table>
+  <tr><th></th><th>Predicted minimum (1080p)</th><th>Predicted recommended (1440p)</th></tr>
+  <tr><td><b>GPU</b></td><td>RTX 3060 / RX 6600 · 8 GB VRAM</td><td>RTX 4070 / RX 7800 XT · 12 GB VRAM</td></tr>
+  <tr><td><b>CPU</b></td><td>Ryzen 5 5600 / Core i5-12400</td><td>Ryzen 7 7700 / Core i7-13700K</td></tr>
+  <tr><td><b>RAM</b></td><td>16 GB</td><td>32 GB</td></tr>
+  <tr><td><b>Storage</b></td><td>SSD, ~150–250 GB free</td><td>NVMe SSD, 250 GB+ free</td></tr>
+  <tr><td><b>OS</b></td><td colspan="2">Windows 11 expected (the GTA V Enhanced PC release of 2025 already required a modern Windows + SSD baseline)</td></tr>
+</table>
+<p class="note">Working toward the <b>Leonida recompilation</b> instead? That route is estimated <b>one tier lower</b> (GTX 1660 Super minimum) — <a href="/">score your PC with the homepage checker</a>.</p>
+<p>For comparison, Rockstar's most recent PC release — <a href="https://store.rockstargames.com/game/buy-gta-v" target="_blank" rel="noopener">GTA V Enhanced (March 2025)</a> — lists an RTX 3060 / RX 6600 XT and 16 GB RAM as its <i>recommended</i> tier. A new-generation game built for PS5-class hardware is very unlikely to ask for less than that as its minimum-to-recommended span.</p>
+
+<h2>Part by part</h2>
+<h3>GPU and VRAM</h3>
+<p>The GPU is where predictions diverge most, and where the dishonest tables give themselves away: a minimum of GTX 660 or GTX 960 (seen on some sites) describes hardware that cannot run the PS5 version's feature set at all. The credible floor is an RTX 3060 / RX 6600-class card with 8 GB VRAM; 12 GB is the safer prediction for recommended, because open-world texture streaming at 1440p is VRAM-hungry and both consoles effectively dedicate most of their 16 GB pool to the game.</p>
+<h3>CPU</h3>
+<p>Both consoles use 8 Zen 2 cores. A Ryzen 5 5600 or Core i5-12400 comfortably exceeds that per-core, which is why they anchor the predicted minimum; busy city scenes with dense NPC simulation are the argument for a modern 8-core part at recommended.</p>
+<h3>RAM</h3>
+<p>16 GB matches the consoles' total memory and is the near-universal predicted minimum. 32 GB appears in recommended columns because a PC also carries Windows and background apps inside the same pool.</p>
+<h3>Storage</h3>
+<p>An SSD is not optional in any credible prediction: the consoles stream the world from fast solid-state storage, the PS5 preload asks for ~212 GB free, and GTA V Enhanced already made an SSD a hard requirement on PC. Budget 250 GB of free NVMe space.</p>
+
+<h2>What about Project Leonida?</h2>
+<p>Separate question, separate page: Project Leonida is the unofficial fan recompilation of the Xbox version — it has its own preliminary hardware targets and, more importantly, its own status. Read the <a href="/leonida-build-status/">Leonida build status</a> before assuming anything about playing GTA 6 on a PC today.</p>
+
+<h2>Frequently asked questions</h2>
+{faqs.map(f => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+<p>Last reviewed: 28 November 2026. This page will be replaced with Rockstar's official table the day one exists.</p>
+</Inner>

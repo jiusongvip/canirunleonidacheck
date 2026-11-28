@@ -1,0 +1,40 @@
+---
+import Inner from "../layouts/Inner.astro";
+const title = "Project Leonida Build Status: Does It Boot Yet?";
+const description = "Project Leonida does not boot yet. On 24 Nov 2026, Take-Two's DMCA removed the project and 3,007 fork repos from GitHub. Full status and timeline.";
+const canonical = "https://canirunleonidacheck.com/leonida-build-status/";
+const faqs = [
+  { q: "Can Project Leonida run GTA 6 on PC today?", a: "No. By its own project status, Leonida is early-stage and the game does not boot yet — no story mode, no playable build, on any hardware." },
+  { q: "What happened to the Leonida GitHub repository?", a: "On 24 November 2026, GitHub processed a Take-Two DMCA takedown against the project and its entire fork network — 3,007 repositories. Continuation repositories have appeared since; their legal position is the same as the original's." },
+  { q: "Is it safe to download a Leonida build or GTA 6 PC launcher?", a: "No. The real project never shipped an executable — it was a build-it-yourself toolchain that required your own game copy. Anything packaged as a ready-to-run Leonida build or GTA 6 PC launcher is a scam; fake download sites like these have been widely flagged in security coverage." },
+];
+const schema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
+---
+<Inner title={title} description={description} canonical={canonical}>
+<script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+<h1>Project Leonida Build Status: DMCA Takedown (24 Nov 2026) — Does It Boot Yet?</h1>
+<div class="stat"><p style="margin:0"><b>Short answer: no.</b> As of 28 November 2026, Project Leonida does not boot Grand Theft Auto VI on any PC, and its original GitHub project no longer exists. This page tracks what the project is, what happened to it, and what (if anything) replaces it.</p></div>
+
+<h2>What Project Leonida is</h2>
+<p>Leonida is an unofficial, fan-made <b>static recompilation</b> project. The idea: the Xbox Series consoles are x86-64 machines with RDNA 2 GPUs, architecturally close to a gaming PC — so, in theory, the Xbox version of GTA 6 could be translated to run natively on Windows, with its 26,503 precompiled GPU shaders converted to SPIR-V for Vulkan. The project contained no game, no keys and no executable: anyone using it had to supply their own copy of the game and build the toolchain themselves.</p>
+<p>Its own status page was blunt about progress: <b>"Early. The game does not boot yet."</b> Shader translation was reported complete (26,503 of 26,503), but booting, story mode and anything playable were all marked as not working.</p>
+
+<h2>Timeline</h2>
+<table>
+  <tr><th>Date</th><th>Event</th></tr>
+  <tr><td><b>19 Nov 2026</b></td><td>GTA 6 launches on PS5 and Xbox Series X|S. No PC version is announced.</td></tr>
+  <tr><td><b>Mid-Nov 2026</b></td><td>The Leonida recompilation project gains attention; preliminary PC targets circulate (Ryzen 5 5600X-class CPU, RTX 30-series GPU with 8 GB, 16 GB RAM, 250 GB+ storage) — for building and eventually running the recomp, not for an official port.</td></tr>
+  <tr><td><b>24 Nov 2026</b></td><td>Take-Two files a <a href="https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md" target="_blank" rel="noopener">DMCA takedown</a> (notice published by GitHub). GitHub disables the project <b>and its entire fork network — 3,007 repositories</b> — citing GTA VI as the copyrighted work and Rockstar's terms prohibiting decompilation and reverse engineering.</td></tr>
+  <tr><td><b>Late Nov 2026</b></td><td>Continuation repositories appear under new names. They inherit the same legal exposure as the original, and the underlying status is unchanged: nothing boots.</td></tr>
+</table>
+
+<h2>What this means for "can I run Leonida"</h2>
+<p>Most people searching that phrase are asking one of two things, and both answers are on this site. If you mean <i>"could my PC handle the recomp if it worked?"</i> — the <a href="/">checker</a> scores your parts against its preliminary targets. If you mean <i>"can I play GTA 6 on PC?"</i> — not through Leonida, not through any launcher download, and not officially until Rockstar announces a PC version; the honest current options are console, or remote-playing a console to your PC screen. Our <a href="/gta-6-pc-requirements/">GTA 6 PC requirements guide</a> tracks the official side.</p>
+
+<h2>⚠️ The malware problem</h2>
+<p>The Leonida news spike produced an immediate wave of fake "GTA 6 PC Launcher" and "Leonida build" download sites — security coverage has repeatedly flagged <b>fake download sites</b> built to steal accounts and install malware. The rule is simple: <b>the real project never offered a download that runs the game, and neither does Rockstar. If a site offers you one, close the tab.</b> This site will never offer a game download.</p>
+
+<h2>Frequently asked questions</h2>
+{faqs.map(f => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+<p>Last reviewed: 28 November 2026. Status can change quickly; this page is updated when the project's situation materially changes.</p>
+</Inner>

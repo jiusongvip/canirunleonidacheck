@@ -1,0 +1,410 @@
+---
+const title = "Can I Run Leonida? GTA 6 PC Spec & Storage Checker";
+const description = "Check if your PC can run Leonida: pick CPU, GPU, RAM and NVMe and get a scored GTA 6 readiness result in your browser. No download, no sign-up.";
+const canonical = "https://canirunleonidacheck.com/";
+const faqs = [
+  { q: "Can I run Leonida on my PC right now?", a: "No — nobody can. Project Leonida, the fan static recompilation of GTA VI, is in early development and cannot boot or play GTA VI yet, on any hardware. This checker scores how your PC compares with the community-estimated tiers for when a build exists, and for the future official PC release." },
+  { q: "Are these official GTA 6 PC system requirements?", a: "No. Rockstar Games has not announced a PC version of GTA 6 or any official PC system requirements. Every tier on this page is a community estimate derived from the Xbox Series S and Series X hardware the game was built for." },
+  { q: "What are the estimated minimum specs for Leonida?", a: "Community estimates put the minimum around a Core i5-10400F or Ryzen 5 3600, a GTX 1660 Super or RX 5500 XT, 16 GB RAM and 256 GB of free SSD space (the raw game dump alone is roughly 210 GB). The recommended tier jumps to 8-core CPUs, hardware ray-tracing GPUs with 12–16 GB VRAM, 32 GB RAM and 560 GB+ of free NVMe space." },
+  { q: "Why does Leonida need 210 GB to 560 GB+ of storage?", a: "About 208–212 GB covers the base game data. A static recompilation workspace also needs room for unpacked textures, intermediate build files and Vulkan shader translation caches, which pushes the free-space estimate past 560 GB (1 TB is the comfortable target)." },
+  { q: "Is 16 GB of RAM enough for Leonida?", a: "16 GB meets the minimum (Series S-class) estimate. 32 GB is the recommended target because Windows, Vulkan buffers and unoptimised translation caches all compete for memory on top of the game itself." },
+  { q: "Does this checker upload my PC details or make me download anything?", a: "No. The checker runs 100% in your browser, the optional auto-detect only reads coarse browser hints locally, and nothing is uploaded, installed or downloaded. There is no account, no paywall and no limit on checks." },
+  { q: "Can I check a laptop?", a: "Yes — laptop GPUs are in the list and scored against their desktop equivalents. Read laptop results with care: the same GPU name can ship at very different power limits, RAM is often soldered at 16 GB, and a 512 GB drive cannot fit the 560 GB+ workspace estimate." },
+  { q: "Why do different Leonida checkers give different answers?", a: "Each checker picks a different baseline: some compare against console-equivalent hardware, some against the cost of compiling the recompilation toolchain, and some publish a single unexplained score. This page shows the three tiers and your score's position on the scale, so you can see the reasoning." },
+];
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+const appSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Can I Run Leonida Check",
+  url: canonical,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Any (browser)",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  description,
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CanIRunLeonidaCheck" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content="https://canirunleonidacheck.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://canirunleonidacheck.com/og.png" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+<style>
+  :root{--bg:#0e0b1e;--card:#1a1533;--card2:#221b42;--line:#372d63;--txt:#f2eefc;--mut:#b3a8dd;--acc:#ffd23f;--ok:#3ddc84;--mid:#ffb020;--bad:#ff5d73;--pink:#ff70a6;--cyan:#41d9e0}
+  *{box-sizing:border-box}
+  .logo-img{height:54px;width:auto;display:block}
+  ::selection{background:#ff70a6;color:#fff}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+  .scorebig{font-variant-numeric:tabular-nums} body{margin:0;background:linear-gradient(180deg,#171038,#0e0b1e 340px);color:var(--txt);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1020px;margin:0 auto;padding:20px 16px 64px}
+  header.site{display:flex;justify-content:space-between;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:12px 0 14px;margin-bottom:16px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;background:rgba(19,14,43,.94);backdrop-filter:blur(8px)}
+  .navlinks{display:flex;gap:16px;flex-wrap:wrap}
+  .navlinks a{color:var(--mut);text-decoration:none;font-size:14.5px;font-weight:600}
+  .navlinks a:hover{color:var(--txt)}
+  .navlinks a.cur{color:var(--acc)}
+  .logo{font-weight:800} .logo span{color:var(--acc)}
+  .badge{font-size:12px;color:#14102a;background:var(--acc);border-radius:99px;padding:3px 10px;font-weight:700}
+  h1{font-size:clamp(30px,5.4vw,46px);line-height:1.12;margin:8px 0 10px} h1 em{font-style:normal;color:var(--acc)}
+  .lede{color:var(--mut);font-size:17px;max-width:660px;margin:0 0 14px}
+  .card{background:linear-gradient(rgba(15,11,33,.85),rgba(15,11,33,.89)),url('/backdrops/bg-beach.webp') center/cover no-repeat;border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
+  .preset{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:13.5px;cursor:pointer}
+  .preset:hover{border-color:var(--acc)}
+  label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+  select{width:100%;background:#120d28;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;font-size:15px}
+  .grid{display:grid;grid-template-columns:1fr;gap:0}
+  input[type=range]{width:100%;accent-color:var(--acc);margin:6px 0 0}
+  input[type=range]::-webkit-slider-thumb{width:26px;height:26px;cursor:pointer}
+  input[type=range]::-moz-range-thumb{width:26px;height:26px;cursor:pointer}
+  .ticks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut)}
+  .freeval{font-size:15px;color:var(--txt);font-weight:700}
+  .detect{font-size:13.5px;color:var(--mut);background:#120d28;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:14px}
+  /* score chart */
+  .scorewrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  .scorebig{font-size:64px;font-weight:800;line-height:1;min-width:150px}
+  .scorebig small{font-size:20px;color:var(--mut);font-weight:600}
+  .tiername{font-size:19px;font-weight:800}
+  .scale{margin:16px 0 4px}
+  .bar{position:relative;height:22px;border-radius:99px;overflow:visible;display:flex}
+  .seg1{width:50%;background:linear-gradient(90deg,#ff5d73,#ffb020);border-radius:99px 0 0 99px}
+  .seg2{width:32%;background:linear-gradient(90deg,#ffb020,#3ddc84)}
+  .seg3{width:18%;background:linear-gradient(90deg,#3ddc84,#41d9e0);border-radius:0 99px 99px 0}
+  .fillmask{position:absolute;inset:0;background:rgba(10,7,24,.72);border-radius:99px;transition:width .8s ease;left:auto;right:0}
+  .marker{position:absolute;top:-7px;width:3px;height:36px;background:#fff;border-radius:2px;box-shadow:0 0 8px rgba(255,255,255,.8);transition:left .8s ease}
+  .scalelabels{display:flex;font-size:12px;color:var(--mut);margin-top:8px}
+  .scalelabels div:nth-child(1){width:50%} .scalelabels div:nth-child(2){width:32%} .scalelabels div:nth-child(3){width:18%}
+  .scalelabels b{display:block;color:var(--txt);font-size:12.5px}
+  .row{display:flex;justify-content:space-between;align-items:flex-start;column-gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .row:last-child{border-bottom:0}
+  .pill{font-weight:700;border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:1px 10px;font-size:13px;white-space:nowrap;flex-shrink:0;margin-left:10px}
+  .p-ok{background:#0f3524;color:var(--ok)} .p-mid{background:#3a2a08;color:var(--mid)} .p-bad{background:#3d1420;color:var(--bad)}
+  .mini{height:8px;background:#120d28;border-radius:99px;margin:2px 0 8px;overflow:hidden}
+  .mini i{display:block;height:100%;border-radius:99px;transition:width .8s ease}
+  .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start}
+  @media(max-width:820px){.cols{grid-template-columns:1fr}}
+  .col-right{background:#120d28;border:1px solid var(--line);border-radius:14px;padding:16px;position:sticky;top:14px}
+  @media(max-width:820px){.col-right{position:static}}
+  .col-right .scalelabels b{font-size:11.5px}
+  .statuscards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0} @media(max-width:560px){.statuscards{grid-template-columns:1fr}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .stat small{color:var(--mut);display:block} .stat b{font-size:17px}
+  .stat .dot{color:var(--bad)} .stat .dot2{color:var(--mid)}
+  h2{font-size:23px;margin:32px 0 8px} h3{font-size:17px;margin:0 0 6px}
+  p{color:var(--mut)} p b,li b{color:var(--txt)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top} th{background:var(--card2);color:var(--txt)} td{color:var(--mut)} td b{color:var(--txt)}
+  .cards4{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:560px){.cards4{grid-template-columns:1fr}}
+  .bcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .bcard p{margin:0;font-size:14.5px}
+  .qa{list-style:none;padding:0;margin:10px 0} .qa li{padding:8px 0;border-bottom:1px solid var(--line);color:var(--mut)} .qa li:last-child{border-bottom:0}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600} details p{margin:8px 0 2px}
+  .note{font-size:13.5px;color:var(--mut)}
+
+  .twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0}
+  .twrap table{min-width:620px;margin:0}
+  @media(max-width:640px){
+    .wrap{padding:14px 12px 48px}
+    .card{padding:14px}
+    h1{font-size:29px} h2{font-size:20px;margin-top:26px}
+    .lede{font-size:15.5px}
+    select{font-size:16px;padding:12px}
+    input[type=range]{height:30px}
+    .preset{padding:9px 13px;font-size:13px}
+    .ticks{font-size:10px}
+    .scorewrap{gap:12px}
+    .scorebig{font-size:52px;min-width:0}
+    .scorebig small{font-size:16px}
+    .tiername{font-size:17px}
+    .scalelabels{font-size:10.5px}
+    .scalelabels b{font-size:11px}
+    .row{flex-direction:column;gap:3px;font-size:14px}
+    .pill{align-self:flex-start}
+    .col-right{padding:13px}
+    .detect{font-size:12.5px}
+    .logo-img{height:44px}
+    .navlinks{gap:12px} .navlinks a{font-size:13.5px}
+    table{font-size:13px}
+  }
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--mut)}
+  a{color:var(--acc)}
+</style>
+<script defer src="https://www.pvuv.ai/f.js" data-site="qBnAnnP5" data-api="https://in.pvuv.ai"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div class="logo"><img class="logo-img" src="/logo.webp" alt="CanIRunLeonidaCheck" width="144" height="54" /></div>
+    <nav class="navlinks" aria-label="Main">
+      <a href="/" class="cur" aria-current="page">Checker</a>
+      <a href="/gta-6-pc-requirements/">Requirements</a>
+      <a href="/leonida-build-status/">Build Status</a>
+      <a href="/methodology/">Methodology</a>
+    </nav>
+  </header>
+
+  <h1>Can I Run <em>Leonida?</em> GTA 6 PC Spec &amp; Storage Checker</h1>
+  <p class="lede">Pick your CPU, GPU, RAM and NVMe drive — get a <b style="color:var(--txt)">scored readiness result</b> right in your browser. No download, no sign-up, nothing uploaded.</p>
+
+  <section class="card" style="border-color:#6d2b52" aria-label="Leonida spec checker">
+    <div class="cols"><div class="col-left">
+    <label style="margin-top:0">Quick hardware presets</label>
+    <div class="presets">
+      <button class="preset" data-preset="budget">🟡 Minimum-tier example</button>
+      <button class="preset" data-preset="seriesx">🟢 Recommended-tier example</button>
+      <button class="preset" data-preset="laptop">💻 Gaming laptop example</button>
+      <button class="preset" data-preset="workstation">🚀 High-end workspace example</button>
+    </div>
+    <div class="grid">
+      <div><label for="cpu">Processor (CPU) · 6+ cores baseline</label><select id="cpu"></select></div>
+      <div><label for="gpu">Graphics card (GPU) · Vulkan &amp; ray tracing</label><select id="gpu"></select></div>
+      <div><label for="ram">System RAM</label><select id="ram">
+        <option value="8">8 GB</option><option value="16" selected>16 GB</option><option value="24">24 GB</option><option value="32">32 GB</option><option value="64">64 GB</option>
+      </select></div>
+      <div><label for="storage">Drive type</label><select id="storage">
+        <option value="nvme" selected>NVMe M.2 SSD</option><option value="sata">SATA SSD</option><option value="hdd">Hard drive (HDD)</option>
+      </select></div>
+    </div>
+    <label for="free">Free storage space — <span class="freeval" id="freeval">600 GB free</span></label>
+    <input type="range" id="free" min="100" max="1000" step="20" value="600" />
+    <div class="ticks"><span>100 GB</span><span>210 GB dump</span><span>560 GB workspace</span><span>1 TB+</span></div>
+    <label for="stress">Leonida scene stress (RAGE 9 est.)</label>
+    <select id="stress">
+      <option value="crowd" selected>Vice Beach crowd &amp; coastal water</option>
+      <option value="city">Downtown night — heavy ray tracing</option>
+      <option value="highway">Grassrivers highway streaming</option>
+    </select>
+    <div class="detect" id="detect">🔍 Detecting what your browser can see…</div>
+
+    </div><div class="col-right">
+    <div id="result">
+      <div class="scorewrap">
+        <div class="scorebig"><span id="score">0</span><small> / 100</small></div>
+        <div>
+          <div class="tiername" id="tiername"></div>
+          <p class="note" id="tiernote" style="max-width:420px;margin:4px 0 0"></p>
+        </div>
+      </div>
+      <div class="scale" aria-label="Three-tier hardware readiness scale">
+        <div class="bar">
+          <div class="seg1"></div><div class="seg2"></div><div class="seg3"></div>
+          <div class="fillmask" id="fillmask" style="width:100%"></div>
+          <div class="marker" id="marker" style="left:0%"></div>
+        </div>
+        <div class="scalelabels">
+          <div><b>Series S min</b>GTX 1660S · 16&nbsp;GB · 256&nbsp;GB</div>
+          <div><b>Series X rec</b>HW RT GPU · 32&nbsp;GB · 560&nbsp;GB</div>
+          <div><b>Workspace</b>NVMe · 560&nbsp;GB+</div>
+        </div>
+      </div>
+      <div id="rows" style="margin-top:14px"></div>
+      <p class="note" id="upgrade" style="margin-top:10px"></p>
+    </div>
+    </div></div>
+  </section>
+
+  <div class="statuscards">
+    <div class="stat"><small>Current build status</small><b><span class="dot">●</span> Not bootable yet</b><p class="note" style="margin:4px 0 0">Project Leonida does not boot GTA VI today, on any PC. Its repo was taken down after a Take-Two DMCA on 24 Nov 2026.</p></div>
+    <div class="stat"><small>Official PC specs</small><b><span class="dot2">●</span> None released by Rockstar</b><p class="note" style="margin:4px 0 0">No official GTA 6 PC version exists. Every tier on this page is a labelled community estimate.</p></div>
+  </div>
+
+  <div class="statuscards">
+    <div class="stat"><small>Guide</small><b><a href="/gta-6-pc-requirements/">GTA 6 PC Requirements</a></b><p class="note" style="margin:4px 0 0">The full predicted minimum &amp; recommended specs, part by part.</p></div>
+    <div class="stat"><small>Guide</small><b><a href="/leonida-build-status/">Leonida Build Status</a></b><p class="note" style="margin:4px 0 0">Does it boot yet? The DMCA, the takedown, and what still exists.</p></div>
+  </div>
+  <h2>Can I Run Leonida? Estimated PC Requirements</h2>
+  <p>Speculative community baselines, from Xbox Series equivalents up to a full local recompilation workspace. Treat them as a map, not a promise.</p>
+  <p class="note">These tiers estimate the <b>Leonida recompilation route</b>. Predictions for an official PC release run <b>one tier higher</b> (RTX 3060 minimum) — see <a href="/gta-6-pc-requirements/">GTA 6 PC Requirements</a>. Different route, different numbers.</p>
+  <div class="twrap"><table>
+    <tr><th>Baseline tier</th><th>Target profile</th><th>Processor (est.)</th><th>Graphics (est.)</th><th>Memory</th><th>Storage</th></tr>
+    <tr><td><b>Minimum (Est.)</b></td><td>Xbox Series S equivalent · 1080p Low</td><td>Core i5-10400F / Ryzen 5 3600</td><td>GTX 1660 Super / RX 5500 XT (no HW RT)</td><td>16 GB</td><td>256 GB free SSD (~210 GB raw dump)</td></tr>
+    <tr><td><b>Recommended (Est.)</b></td><td>Xbox Series X equivalent</td><td>Core i7-13700K / Ryzen 7 7700X</td><td>RTX 4070 / RX 7800 XT (HW RT, 12 GB)</td><td>32 GB</td><td>560 GB+ free NVMe SSD (full workspace)</td></tr>
+    <tr><td><b>High-End (Est.)</b></td><td>Full recompilation workspace</td><td>Ryzen 9 9900X-class / Core Ultra 7</td><td>RTX 5070 / RX 9070 (HW RT, 12–16 GB)</td><td>32 GB+</td><td>560 GB+ free NVMe M.2 (1 TB ideal)</td></tr>
+  </table></div>
+
+  <h2>Key hardware bottlenecks</h2>
+  <div class="cards4">
+    <div class="bcard"><h3>Hardware ray tracing gap</h3><p>Community estimates expect heavy ray-traced lighting. GTX-era cards can match basic raster tiers but have no dedicated RT cores — they are the most common hidden fail in our checks.</p></div>
+    <div class="bcard"><h3>210 GB vs 560 GB+ of SSD</h3><p>The raw game dump is ~210 GB. Unpacked assets, intermediate build files and shader translation caches push a working recomp setup past 560 GB of free space.</p></div>
+    <div class="bcard"><h3>NVMe M.2 over HDD / SATA</h3><p>Dense open-world streaming makes mechanical drives unviable — expect pop-in and stutter. A fast NVMe drive is effectively required, not a luxury.</p></div>
+    <div class="bcard"><h3>16 GB minimum vs 32 GB target</h3><p>16 GB clears the floor, but Windows overhead, Vulkan buffers and unoptimised translation caches make 32 GB the sensible target.</p></div>
+  </div>
+
+  <h2>Can I Run Leonida? Quick Answers</h2>
+  <ul class="qa">
+    <li><b>Is it free?</b> Yes — no account, no paywall, no limit on how many builds you test.</li>
+    <li><b>Do I need to download anything?</b> No. There is no scanner and no executable; it is a web page, and any site offering a “GTA 6 PC launcher” download should not be trusted.</li>
+    <li><b>Does it upload my PC details?</b> No. Every comparison happens in your browser tab, including the auto-detect hints.</li>
+    <li><b>Can I use it on a laptop?</b> Yes — laptop parts are scored against their closest desktop equivalents; watch wattage, soldered RAM and the 512 GB drive trap.</li>
+    <li><b>How accurate is it?</b> It is a community estimate, not a measurement: no official PC requirements exist and Leonida cannot boot GTA VI yet, so no tool can honestly promise frame rates — which is why this page shows tiers and reasoning, not fake FPS.</li>
+  </ul>
+
+  <h2>How the community baselines are calculated</h2>
+  <p>Your parts are scored against three tiers derived from Xbox Series hardware. The <b>Series S minimum</b> targets 6-core CPUs (i5-10400F / Ryzen 5 3600 class), a GTX 1660 Super-class GPU, 16 GB RAM and 256 GB free SSD. The <b>Series X recommended</b> tier targets 8-core CPUs, hardware ray-tracing GPUs with 12–16 GB VRAM, 32 GB RAM and 560 GB+ free NVMe. The <b>workspace</b> tier adds the overhead of running the recompilation toolchain itself: modern many-core CPUs, RTX 5070-class GPUs and 1 TB of fast storage as the comfortable target. The overall score weights GPU 40%, CPU 25%, storage 20% and RAM 15%, and is capped when any single part falls far below the minimum — the weakest part is what actually limits you. Full detail: <a href="/methodology/">how our readiness score is calculated</a>.</p>
+
+  <h2>What this checker cannot tell you</h2>
+  <ul class="qa">
+    <li><b>Whether GTA VI runs.</b> It is not on PC, and Leonida does not boot it yet — a high score does not mean a playable build exists.</li>
+    <li><b>Real frame rates.</b> No measured FPS data exists for a PC version, so this page deliberately shows no FPS promises.</li>
+    <li><b>Your exact hardware, automatically.</b> Browsers only expose coarse hints; picking your parts from the lists is more reliable than auto-detect.</li>
+    <li><b>The finished game's specs.</b> Rockstar's eventual official requirements may differ from these console-parity estimates, especially on VRAM and storage.</li>
+  </ul>
+
+  <h2>Frequently asked questions</h2>
+  {faqs.map(f => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+  <p class="note">Last verified: 28 November 2026. Leonida is a fast-moving community project — repository availability, baselines and storage estimates can change within days, so re-check before spending money on parts.</p>
+
+  <footer>
+    <p>Unofficial fan tool. Not affiliated with Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA, Grand Theft Auto VI, Leonida and Vice City are trademarks of their respective owners, used here only to describe the game this checker covers. All requirement figures are community estimates until Rockstar publishes official PC specs.</p>
+    <p><a href="/gta-6-pc-requirements/">GTA 6 PC Requirements</a> · <a href="/leonida-build-status/">Leonida Build Status</a> · <a href="/methodology/">Methodology</a></p>
+    <p>Can I Run Leonida Check · canirunleonidacheck.com</p>
+  </footer>
+</div>
+
+<script>
+const GPUS = [
+ ["RTX 5090",210,32],["RTX 5080",175,16],["RTX 5070 Ti",155,16],["RTX 5070",135,12],["RTX 5060 Ti",115,16],["RTX 4090",185,24],["RTX 4080",160,16],["RTX 4070 Ti",145,12],["RTX 4070",125,12],["RTX 4060 Ti",105,8],["RTX 4060",92,8],["RTX 3080",118,10],["RTX 3070",102,8],["RTX 3060 Ti",98,8],["RTX 3060 12GB",90,12],["RTX 3060 8GB",82,8],["RTX 2060",62,6],["GTX 1660 Super",52,6],["GTX 1650",38,4],["GTX 1060 6GB",36,6],["GTX 960",20,2],
+ ["RX 9070",130,16],["RX 9060 XT",112,16],["RX 7900 XTX",155,24],["RX 7800 XT",128,16],["RX 7700 XT",110,12],["RX 6800 XT",118,16],["RX 6700 XT",100,12],["RX 6600 XT",88,8],["RX 6600",78,8],["RX 7600",85,8],["RX 5500 XT",40,8],["RX 580",34,8],
+ ["RTX 4080 Super",165,16],["RTX 4070 Super",138,12],["RTX 5060",85,8],["RTX 3050",58,8],["RTX 2080 Ti",88,11],["RTX 2070",68,8],["GTX 1080 Ti",62,11],
+ ["RX 7900 XT",145,20],["RX 6650 XT",92,8],["RX 5700 XT",55,8],
+ ["Arc A770",92,16],["Arc A750",80,8],
+ ["RTX 4070 Laptop",105,8],["RTX 4060 Laptop",80,8],["RTX 3060 Laptop",70,6],
+];
+const CPUS = [
+ ["Ryzen 9 9950X",140],["Ryzen 9 9900X",132],["Ryzen 7 9800X3D",135],["Ryzen 7 9700X",118],["Ryzen 5 9600X",108],
+ ["Ryzen 9 7950X",128],["Ryzen 9 7900X",124],["Ryzen 7 7800X3D",128],["Ryzen 7 7700X",112],["Ryzen 7 7700",108],["Ryzen 5 7600X",104],["Ryzen 5 7600",100],["Ryzen 5 7500F",98],
+ ["Ryzen 9 5950X",105],["Ryzen 9 5900X",100],["Ryzen 7 5800X3D",105],["Ryzen 7 5800X",95],["Ryzen 7 5700X",92],["Ryzen 5 5600X",88],["Ryzen 5 5600",85],["Ryzen 5 5500",72],
+ ["Ryzen 7 3700X",75],["Ryzen 5 3600X",65],["Ryzen 5 3600",62],["Ryzen 5 2600",45],
+ ["Core Ultra 9 285K",138],["Core Ultra 7 265K",128],["Core i9-14900K",130],["Core i7-14700K",122],["Core i5-14600K",110],
+ ["Core i9-13900K",126],["Core i7-13700K",118],["Core i5-13600K",108],["Core i5-13400",92],
+ ["Core i9-12900K",118],["Core i7-12700K",110],["Core i5-12600K",100],["Core i5-12400",88],["Core i3-12100",68],
+ ["Core i9-11900K",95],["Core i7-11700K",88],["Core i5-11400",72],["Core i9-10900K",92],["Core i7-10700K",85],["Core i5-10400F",60],["Core i9-9900K",78],["Core i7-9700K",70],["Core i7-8700K",62],
+ ["Ryzen 9 7945HX (laptop)",120],["Ryzen 7 7840HS (laptop)",100],["Ryzen 7 6800H (laptop)",85],["Ryzen 7 7735HS (laptop)",82],
+ ["Core i9-13980HX (laptop)",125],["Core i7-13700HX (laptop)",110],["Core i7-12700H (laptop)",95],["Core Ultra 7 155H (laptop)",88],["Core i5-12450H (laptop)",70],
+];
+const $ = id => document.getElementById(id);
+const gpuSel = $("gpu"), cpuSel = $("cpu");
+const GROUPS = [["NVIDIA GeForce", g=>!g[0].includes("Laptop") && (g[0].startsWith("RTX")||g[0].startsWith("GTX"))],
+  ["AMD Radeon", g=>g[0].startsWith("RX")],
+  ["Intel Arc", g=>g[0].startsWith("Arc")],
+  ["Laptop GPUs", g=>g[0].includes("Laptop")]];
+const brand = n => n.startsWith("RX") ? "AMD Radeon "+n : n.startsWith("Arc") ? "Intel "+n : n;
+GROUPS.forEach(([label, test])=>{
+  const og = document.createElement("optgroup"); og.label = label;
+  GPUS.forEach((g,i)=>{ if(!test(g)) return; const o=document.createElement("option"); o.value=i; o.textContent=brand(g[0])+` (${g[2]} GB VRAM)`; og.appendChild(o); });
+  if (og.children.length) gpuSel.appendChild(og);
+});
+[["AMD Ryzen", c=>c[0].startsWith("Ryzen") && !c[0].includes("laptop")],
+  ["Intel Core", c=>c[0].startsWith("Core") && !c[0].includes("laptop")],
+  ["Laptop CPUs", c=>c[0].includes("laptop")]].forEach(([label,test])=>{
+  const og=document.createElement("optgroup"); og.label=label;
+  CPUS.forEach((c,i)=>{ if(!test(c)) return; const o=document.createElement("option"); o.value=i; o.textContent=c[0]; og.appendChild(o); });
+  if (og.children.length) cpuSel.appendChild(og);
+});
+const setGPU = n => gpuSel.value = GPUS.findIndex(g=>g[0]===n);
+const setCPU = n => cpuSel.value = CPUS.findIndex(c=>c[0]===n);
+setGPU("RTX 4070"); setCPU("Core i7-13700K");
+
+(function detect(){
+  const bits = [];
+  try {
+    const cv = document.createElement("canvas");
+    const gl = cv.getContext("webgl2") || cv.getContext("webgl");
+    if (gl) {
+      const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+      const renderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+      bits.push("GPU reported by your browser: <b>"+renderer+"</b>");
+      const num = (renderer.match(/\d{3,4}/)||[])[0];
+      if (num) { const m = GPUS.findIndex(g=>g[0].includes(num)); if (m>=0){ gpuSel.value=m; bits.push("→ matched to <b>"+GPUS[m][0]+"</b> (change it if wrong)."); } }
+    }
+  } catch(e){}
+  if (navigator.hardwareConcurrency) bits.push("CPU cores visible: <b>"+navigator.hardwareConcurrency+"</b> (exact model is hidden — pick yours above).");
+  if (navigator.deviceMemory) bits.push("RAM visible: <b>≥"+navigator.deviceMemory+" GB</b> (Chrome caps this at 8 GB).");
+  $("detect").innerHTML = "🔍 " + (bits.length ? bits.join(" ") : "Your browser hides its hardware — pick your parts above.");
+})();
+
+const PRESETS = {
+  budget:      { gpu:"GTX 1660 Super", cpu:"Core i5-10400F", ram:"16", storage:"sata", free:300 },
+  seriesx:     { gpu:"RTX 4070", cpu:"Core i7-13700K", ram:"32", storage:"nvme", free:600 },
+  laptop:      { gpu:"RTX 4060 Laptop", cpu:"Ryzen 7 7735HS (laptop)", ram:"16", storage:"nvme", free:512 },
+  workstation: { gpu:"RTX 5070", cpu:"Ryzen 9 9900X", ram:"64", storage:"nvme", free:1000 },
+};
+document.querySelectorAll(".preset").forEach(b=>b.onclick=()=>{
+  const p = PRESETS[b.dataset.preset];
+  setGPU(p.gpu); setCPU(p.cpu); $("ram").value=p.ram; $("storage").value=p.storage; $("free").value=p.free;
+  run();
+});
+
+function partRow(label, score, txt){
+  const pill = score>=85?["Workspace class","p-ok"]:score>=68?["Recommended","p-ok"]:score>=50?["Minimum","p-mid"]:["Below minimum","p-bad"];
+  const col = score>=68?"var(--ok)":score>=50?"var(--mid)":"var(--bad)";
+  return `<div class="row"><span>${label} — ${txt}</span><span class="pill ${pill[1]}">${pill[0]}</span></div><div class="mini"><i style="width:${score}%;background:${col}"></i></div>`;
+}
+let anim;
+function run(){
+  const [gName,gIdx,gVram] = GPUS[+gpuSel.value], [cName,cIdx] = CPUS[+cpuSel.value];
+  const ram = +$("ram").value, st = $("storage").value, free = +$("free").value, stress = $("stress").value;
+  $("freeval").textContent = free+" GB free";
+  let gpuScore = Math.min(100, 23 + gIdx*0.52);
+  if (stress==="city" && gName.startsWith("GTX")) gpuScore *= 0.78;            // no RT cores
+  if (stress==="city" && gVram < 12) gpuScore *= 0.94;
+  if (stress==="highway" && st==="hdd") gpuScore *= 0.9;
+  const cpuScore = Math.min(100, 20 + cIdx*0.58);
+  const ramScore = {8:35,16:62,24:78,32:92,64:100}[ram] || 62;
+  const typeBase = st==="nvme"?68:st==="sata"?44:10;
+  const spaceBonus = free>=560?32:free>=400?26:free>=256?20:free>=210?12:4;
+  const storageScore = Math.min(100, typeBase + (st==="hdd"?0:spaceBonus));
+  let score = Math.round(gpuScore*.40 + cpuScore*.25 + storageScore*.20 + ramScore*.15);
+  const worst = Math.min(gpuScore,cpuScore,ramScore,storageScore);
+  if (worst < 45) score = Math.min(score, 54);
+  if (worst < 30) score = Math.min(score, 39);
+  const tier = score>=93 ? ["🚀 Workspace ready (est.)","Your hardware aligns with the high-end recompilation workspace estimates — though no playable build exists yet."]
+    : score>=68 ? ["🟢 Series X target ready (est.)","Your hardware aligns with the estimated Xbox Series X equivalent tier for Vice Beach crowd and coastal scenes."]
+    : score>=50 ? ["🟡 Series S minimum ready (est.)","You clear the minimum community baseline. Expect the low-settings end of every estimate, and check the weakest row below."]
+    : ["🔴 Below the minimum baseline","At least one part falls short of even the Series S-class estimate. The lowest bar below is your bottleneck."];
+  $("tiername").textContent = tier[0];
+  $("tiernote").textContent = tier[1] + " Project status: Leonida does not boot GTA VI yet; results compare against unofficial community estimates only.";
+  $("rows").innerHTML =
+    partRow("GPU", Math.round(gpuScore), gName+" · index "+gIdx+" (Series X = 100) · "+gVram+" GB VRAM") +
+    partRow("CPU", Math.round(cpuScore), cName+" · index "+cIdx) +
+    partRow("RAM", ramScore, ram+" GB") +
+    partRow("Storage", storageScore, (st==="nvme"?"NVMe M.2 SSD":st==="sata"?"SATA SSD":"HDD")+" · "+free+" GB free"+(free<560?" — short of the 560 GB workspace estimate":""));
+  const weakName = [["GPU",gpuScore],["CPU",cpuScore],["RAM",ramScore],["Storage",storageScore]].sort((a,b)=>a[1]-b[1])[0][0];
+  $("upgrade").innerHTML = score>=93 ? "<b>No upgrade needed</b> on these estimates — wait for official specs before spending anything."
+    : "<b>Weakest link: "+weakName+".</b> Fix that one part first; raising anything else barely moves your score.";
+  $("fillmask").style.width = (100-score)+"%";
+  $("marker").style.left = "calc("+score+"% - 1px)";
+  clearInterval(anim);
+  const el = $("score"); let cur = 0;
+  anim = setInterval(()=>{ cur += Math.max(1, Math.round((score-cur)/6)); if (cur>=score){ cur=score; clearInterval(anim);} el.textContent = cur; }, 40);
+}
+["gpu","cpu","ram","storage","free","stress"].forEach(id=>$(id).addEventListener("change", run));
+$("free").addEventListener("input", run);
+run();
+</script>
+
+</body>
+</html>
